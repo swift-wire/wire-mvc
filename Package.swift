@@ -112,20 +112,17 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/swift-wire/swift-wire.git", branch: "main"),
-        .package(url: "https://github.com/apple/swift-http-api-proposal.git", .upToNextMinor(from: "0.2.0")),
+        .package(url: "https://github.com/apple/swift-http-api-proposal.git", .upToNextMinor(from: "0.3.1")),
         .package(
             url: "https://github.com/apple/swift-async-algorithms.git",
-            exact: "1.1.5",
+            exact: "1.1.7",
             traits: ["UnstableAsyncStreaming"]
         ),
         .package(url: "https://github.com/apple/swift-http-types.git", from: "1.6.0"),
-        // Held below 1.7: swift-collections 1.7 marks the container APIs swift-async-algorithms 1.1.5's
-        // `AsyncStreaming` uses (`RangeReplaceableContainer`, `append(moving:from:)`) as macOS 27-only, so
-        // 1.1.5 no longer compiles against it. async-algorithms 1.1.6 fixes that, but the 0.2.x proposal
-        // pins 1.1.5 exactly (as this package does above). Lift the bound when the proposal moves to a
-        // line that admits 1.1.6 or later. Here rather than only in Package.resolved because a consumer
-        // that resolves fresh would otherwise pick up 1.7 and fail to build.
-        .package(url: "https://github.com/apple/swift-collections.git", "1.6.0"..<"1.7.0"),
+        // 1.7.6 is the version the 0.3.x proposal pins exactly, so it is what resolves whatever this says;
+        // the floor records that the sources need 1.7's `nextSpan(after:maxCount:)` spelling. The
+        // async-algorithms pin above is exact for the same reason: the proposal names 1.1.7 exactly.
+        .package(url: "https://github.com/apple/swift-collections.git", from: "1.7.6"),
         .package(url: "https://github.com/swift-server/swift-http-server.git", branch: "main"),
         .package(url: "https://github.com/swift-server/swift-service-lifecycle.git", from: "2.0.0"),
         // 1.14 is where the task-local logger (`withLogger` / `Logger.current`) lands, which

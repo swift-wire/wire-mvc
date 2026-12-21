@@ -247,7 +247,7 @@ struct StreamingRequestController: RouteContributor {
                 ended = try await reader.read { buffer, finalElement in
                     var index = buffer.startIndex
                     while index != buffer.endIndex {
-                        let span = buffer.nextSpan(after: &index, maximumCount: .max)
+                        let span = buffer.nextSpan(after: &index, maxCount: .max)
                         for position in 0..<span.count { chunkBytes.append(span[position]) }
                     }
                     return finalElement != nil

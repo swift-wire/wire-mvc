@@ -34,7 +34,7 @@ public import HTTPTypes
 /// `Container`'s element *subscript* is commented out in swift-collections, so a first attempt constrained
 /// `Buffer == UniqueArray<UInt8>` — true of every reader that exists. That constraint has to be satisfiable
 /// where the generated code calls this, so it propagates to `HTTPServerRouteBuilder.Reader`, and from there
-/// into every application generic over its server. `Container.nextSpan(after:maximumCount:)` is the stable
+/// into every application generic over its server. `Container.nextSpan(after:maxCount:)` is the stable
 /// accessor that makes all of it unnecessary.
 public protocol RequestBodyReading {
     /// The value handed to the handler parameter.
@@ -95,7 +95,7 @@ extension WireMVCRequest {
                     // to loop until the index reaches the end.
                     var index = buffer.startIndex
                     while index != buffer.endIndex {
-                        try consume(&state, buffer.nextSpan(after: &index, maximumCount: .max))
+                        try consume(&state, buffer.nextSpan(after: &index, maxCount: .max))
                     }
                     return finalElement != nil
                 }
